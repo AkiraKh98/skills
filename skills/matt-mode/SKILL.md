@@ -62,7 +62,7 @@ Do not touch the rest of the file.
   locally: commit on the feature branch, push, open the PR. Do not stop at a
   local commit, and do not open the PR before the work is done (a draft PR
   only if the user asks). Merging stays with the user or the reviewer.
-- **The PR carries its docs.** Any README, doc, `CONTEXT.md` entry or ADR that
+- **The PR carries its docs.** Any README, doc, glossary entry or ADR that
   the change makes stale is updated in the same PR, never in a separate docs
   PR. The PR body has two lists: what changed, and which docs changed with it
   (or "no docs affected", with the reason).
