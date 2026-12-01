@@ -1,0 +1,28 @@
+# Keeps this fork in step with mattpocock/skills: once a day, merge upstream
+# main into main. The fork's own additions (skills/matt-mode) touch no
+# upstream file, so the merge does not conflict. If it fails, run
+# scripts/sync-upstream.sh on a laptop. The upstream workflows are disabled in
+# this fork (release, triage-label, needs-info, check); this is the only one on.
+name: sync-upstream
+
+"on":
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == 'AkiraKh98/skills'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: scripts/sync-upstream.sh
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
