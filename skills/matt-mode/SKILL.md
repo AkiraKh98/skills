@@ -66,6 +66,15 @@ Do not touch the rest of the file.
   the change makes stale is updated in the same PR, never in a separate docs
   PR. The PR body has two lists: what changed, and which docs changed with it
   (or "no docs affected", with the reason).
+- **A design ships with what it designs.** A design doc, spec or ADR for
+  work not built yet is not a PR on its own. It rides in the PR that builds
+  it. When the build is in another repo, the design PR is opened as a draft,
+  each PR links the other, and the design PR is marked ready and merged
+  together with the build PR.
+- **No follow-up PRs.** While a PR for the work is open, every further change
+  to it (a fix, a doc, a status line) is a commit on its branch, never a new
+  PR. After a merge, do not open a PR only to record that it merged: the
+  status page catches up in the next feature PR.
 - **CI only for significant changes.** A PR that touches only documentation
   (`docs/**`, `**/*.md`) skips CI. Anything else runs it.
 ```
